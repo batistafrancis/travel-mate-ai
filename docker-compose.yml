@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: travel-mate-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - ENVIRONMENT=development
+      - GOOGLE_GENAI_USE_VERTEXAI=true
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-local-dev}
+      - GCP_LOCATION=${GCP_LOCATION:-us-central1}
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
