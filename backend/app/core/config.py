@@ -1,6 +1,7 @@
 """Application configuration and environment settings."""
 
 from functools import lru_cache
+
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -18,7 +19,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = Field(default="development")
     APP_NAME: str = Field(default="Travel Mate AI Orchestrator")
     API_V1_PREFIX: str = Field(default="/api/v1")
-    PORT: str = Field(default=8000)
+    PORT: int = Field(default=8000)
 
     # Vertex AI / Gemini settings
     GOOGLE_GENAI_USE_VERTEXAI: bool = Field(default=True)
@@ -32,9 +33,10 @@ class Settings(BaseSettings):
     # Guardrail thresholds
     MAX_TRIP_DURATION_DAYS: int = Field(default=30, ge=1, le=90)
     MAX_BUDGET_USD: float = Field(default=50000.0, gt=0)
-    ALLOWED_ORIGINS=list[str] = Field(
+    ALLOWED_ORIGINS: list[str] = Field(
         default_factory=lambda: ["http://localhost:8000", "http://10.0.2.2:8000"]
     )
+
 
 @lru_cache
 def get_settings() -> Settings:

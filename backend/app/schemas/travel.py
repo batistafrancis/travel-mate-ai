@@ -2,11 +2,12 @@
 
 import re
 from datetime import date
-from enum import Enum
+from enum import StrEnum
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
-class CurrencyCode(str, Enum):
+class CurrencyCode(StrEnum):
     """Supported ISO 4217 currency codes."""
 
     USD = "USD"
@@ -15,7 +16,7 @@ class CurrencyCode(str, Enum):
     GBP = "GBP"
 
 
-class TravelStyle(str, Enum):
+class TravelStyle(StrEnum):
     """Supported travel pacing and accommodation tiers."""
 
     BUDGET = "budget"
@@ -26,7 +27,7 @@ class TravelStyle(str, Enum):
 
 INJECTION_PATTERNS = re.compile(
     r"(ignore\s+(all\s+)?previous\s+instructions|system\s*prompt|<\s*/?\s*system\s*>|jailbreak)",
-    re.IGNORECASE
+    re.IGNORECASE,
 )
 
 
@@ -37,7 +38,9 @@ class TravelPlanRequest(BaseModel):
 
     origin: str = Field(..., min_length=2, max_length=100, examples=["São Paulo", "Brazil"])
     destination: str = Field(..., min_length=2, max_length=100, examples=["Bariloche", "Argentina"])
-    departure_date: date = Field(..., description="Trip start date (must be today or in the future)")
+    departure_date: date = Field(
+        ..., description="Trip start date (must be today or in the future)"
+    )
     return_date: date = Field(..., description="Trip end date (must follow departure_date)")
     travelers: int = Field(default=1, ge=1, le=12)
     budget: float = Field(..., gt=50.0, le=50000.0)

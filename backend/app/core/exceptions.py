@@ -13,10 +13,11 @@ class GuardrailViolationError(Exception):
         super().__init__(message)
 
 
-async def guardrail_exception_handler(
-        request: Request, exc: GuardrailViolationError
-) -> JSONResponse:
+async def guardrail_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     """Return a deterministic HTTP 422 response for guardrail violations."""
+    if not isinstance(exc, GuardrailViolationError):
+        raise exc
+
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         content={

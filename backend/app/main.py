@@ -1,8 +1,9 @@
 """FastAPI application entrypoint with health checks and defensive middlware."""
 
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from fastapi.middlware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.core.exceptions import GuardrailViolationError, guardrail_exception_handler
