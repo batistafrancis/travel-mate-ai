@@ -121,12 +121,12 @@ class CostBreakdown(BaseModel):
     """Deterministic budget allocation matrix."""
 
     currency: CurrencyCode
-    accomodation_total: float = Field(..., ge=0.0)
+    accommodation_total: float = Field(..., ge=0.0)
     transport_total: float = Field(..., ge=0.0)
     activities_total: float = Field(..., ge=0.0)
     dining_and_misc_total: float = Field(..., ge=0.0)
     grand_total: float = Field(..., ge=0.0)
-    withing_budget: bool
+    within_budget: bool
 
 
 class TravelPlanResponse(BaseModel):
