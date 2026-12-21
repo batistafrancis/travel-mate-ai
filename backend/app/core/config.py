@@ -37,6 +37,8 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:8000", "http://10.0.2.2:8000"]
     )
 
+    WORKFLOW_TIMEOUT_SECONDS: float = 45.0
+
 
 @lru_cache
 def get_settings() -> Settings:

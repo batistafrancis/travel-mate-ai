@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.routes_trips import router as trips_router
 from app.core.config import get_settings
 from app.core.exceptions import GuardrailViolationError, guardrail_exception_handler
 
@@ -44,6 +45,8 @@ def create_application() -> FastAPI:
             "environment": settings.ENVIRONMENT,
             "model": settings.GEMINI_MODEL_NAME,
         }
+
+    app.include_router(trips_router)
 
     return app
 
