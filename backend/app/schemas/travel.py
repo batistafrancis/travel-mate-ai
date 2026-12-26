@@ -26,7 +26,13 @@ class TravelStyle(StrEnum):
 
 
 INJECTION_PATTERNS = re.compile(
-    r"(ignore\s+(all\s+)?previous\s+instructions|system\s*prompt|<\s*/?\s*system\s*>|jailbreak)",
+    r"("
+    r"ignore\s+(all\s+)?previous\s+instructions"
+    r"|system\s*prompt"
+    r"|^\s*(system|assistant|developer)\s*:"
+    r"|<\s*/?\s*(system|untrusted_tool_context|user_request)\s*>"
+    r"|jailbreak"
+    r")",
     re.IGNORECASE,
 )
 
