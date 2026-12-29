@@ -16,7 +16,7 @@ services:
       - ./backend/.env
     volumes:
       - .:/workspace:cached
-      - ./backend:/app:/app/app
+      - ./backend/app:/app/app
       - ./backend/tests:/app/tests
     working_dir: /app
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

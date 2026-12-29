@@ -1,8 +1,15 @@
 {
   "name": "Travel Mate AI Dev Container",
-  "dockerComposeFile": "../docker-compose.yml",
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "docker-compose.yml"
+  ],
   "service": "backend",
   "workspaceFolder": "/workspace",
+  "remoteEnv": {
+    "FLUTTER_ROOT": "/opt/flutter",
+    "PATH": "/opt/flutter/bin:${containerEnv:PATH}"
+  },
   "customizations": {
     "vscode": {
       "settings": {
@@ -13,7 +20,8 @@
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
-        "charliermarsh.ruff"
+        "charliermarsh.ruff",
+        "Dart-Code.flutter"
       ]
     }
   },

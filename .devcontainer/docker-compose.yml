@@ -1,0 +1,7 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    environment:
+      - FLUTTER_ROOT=/opt/flutter
