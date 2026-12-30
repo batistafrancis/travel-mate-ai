@@ -4,7 +4,7 @@ FROM ${BASE_IMAGE}
 USER root
 
 ENV FLUTTER_ROOT=/opt/flutter
-ENV PATH="${FLUTTER_ROOT}/bin:${PATH}"
+ENV PATH="/home/appuser/.local/bin:${FLUTTER_ROOT}/bin:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       curl xz-utils unzip libglu1-mesa \

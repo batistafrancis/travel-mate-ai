@@ -8,8 +8,9 @@
   "workspaceFolder": "/workspace",
   "remoteEnv": {
     "FLUTTER_ROOT": "/opt/flutter",
-    "PATH": "/opt/flutter/bin:${containerEnv:PATH}"
+    "PATH": "/opt/flutter/bin:/home/appuser/.local/bin:${containerEnv:PATH}"
   },
+  "postCreateCommand": "python -m pip install --no-cache-dir -e /workspace/backend[dev]",
   "customizations": {
     "vscode": {
       "settings": {
