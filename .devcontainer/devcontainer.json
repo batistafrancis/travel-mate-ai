@@ -1,48 +1,48 @@
 {
-  "name": "Travel Mate AI Dev Container",
-  "dockerComposeFile": [
-    "../docker-compose.yml",
-    "docker-compose.yml"
-  ],
-  "service": "backend",
-  "workspaceFolder": "/workspace",
-  "remoteEnv": {
-    "FLUTTER_ROOT": "/opt/flutter",
-    "PATH": "/opt/flutter/bin:/home/appuser/.local/bin:${containerEnv:PATH}"
-  },
-  "postCreateCommand": "python -m pip install --no-cache-dir -e /workspace/backend[dev]",
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python",
-        "python.testing.pytestEnabled": true,
-        "mypy-type-checker.importStrategy": "fromEnvironment",
-        "mypy-type-checker.args": [
-          "--config-file=/workspace/backend/pyproject.toml"
-        ],
-        "mypy-type-checker.reportingScope": "workspace",
-        "editor.formatOnSave": true,
-        "[python]": {
-          "editor.defaultFormatter": "charliermarsh.ruff"
-        },
-        "[dart]": {
-          "editor.defaultFormatter": "Dart-Code.dart-code"
+    "name": "Travel Mate AI Dev Container",
+    "dockerComposeFile": [
+        "../docker-compose.yml",
+        "docker-compose.yml"
+    ],
+    "service": "backend",
+    "workspaceFolder": "/workspace",
+    "remoteEnv": {
+        "FLUTTER_ROOT": "/opt/flutter",
+        "PATH": "/opt/flutter/bin:/home/appuser/.local/bin:${containerEnv:PATH}"
+    },
+    "postCreateCommand": "python -m pip install --no-cache-dir -e /workspace/backend[dev] && (cd /workspace/frontend-mobile && flutter pub get)",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "python.testing.pytestEnabled": true,
+                "mypy-type-checker.importStrategy": "fromEnvironment",
+                "mypy-type-checker.args": [
+                    "--config-file=/workspace/backend/pyproject.toml"
+                ],
+                "mypy-type-checker.reportingScope": "workspace",
+                "editor.formatOnSave": true,
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff"
+                },
+                "[dart]": {
+                    "editor.defaultFormatter": "Dart-Code.dart-code"
+                }
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "charliermarsh.ruff",
+                "ms-python.mypy-type-checker",
+                "Dart-Code.dart-code",
+                "Dart-Code.flutter",
+                "redhat.vscode-yaml",
+                "EditorConfig.EditorConfig",
+                "tamasfe.even-better-toml",
+                "ms-azuretools.vscode-docker",
+                "usernamehw.errorlens"
+            ]
         }
-      },
-      "extensions": [
-        "ms-python.python",
-        "ms-python.vscode-pylance",
-        "charliermarsh.ruff",
-        "ms-python.mypy-type-checker",
-        "Dart-Code.dart-code",
-        "Dart-Code.flutter",
-        "redhat.vscode-yaml",
-        "EditorConfig.EditorConfig",
-        "tamasfe.even-better-toml",
-        "ms-azuretools.vscode-docker",
-        "usernamehw.errorlens"
-      ]
-    }
-  },
-  "remoteUser": "appuser"
+    },
+    "remoteUser": "appuser"
 }
