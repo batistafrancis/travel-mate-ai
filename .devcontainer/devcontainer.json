@@ -10,7 +10,7 @@
         "FLUTTER_ROOT": "/opt/flutter",
         "PATH": "/opt/flutter/bin:/home/appuser/.local/bin:${containerEnv:PATH}"
     },
-    "postCreateCommand": "python -m pip install --no-cache-dir -e /workspace/backend[dev] && (cd /workspace/frontend-mobile && flutter pub get)",
+    "postCreateCommand": "python -m pip install --upgrade 'pip>=26.2.0' 'setuptools>=84.1.0' && python -m pip install --no-cache-dir -e /workspace/backend[dev] && (cd /workspace/frontend-mobile && flutter pub get)",
     "customizations": {
         "vscode": {
             "settings": {

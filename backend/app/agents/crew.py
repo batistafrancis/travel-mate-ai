@@ -2,6 +2,7 @@
 
 import json
 import re
+from typing import Any
 
 from crewai import Agent, Crew, Process, Task
 
@@ -21,7 +22,7 @@ class TravelPlanningCrew:
         compacted_context: str,
         valid_receipt_ids: list[str],
         validation_feedback: list[str],
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Run Destination Researcher and Budget Optimiser to produce structured JSON."""
         duration_days = (request.return_date - request.departure_date).days
         feedback_block = (
@@ -91,4 +92,5 @@ class TravelPlanningCrew:
 
         raw_output = str(crew.kickoff())
         cleaned = re.sub(r"^```(?:json)?\s*|s*```$", "", raw_output.strip())
-        return json.loads(cleaned)
+        jsonCleaned: dict[str, Any] = json.loads(cleaned)
+        return jsonCleaned

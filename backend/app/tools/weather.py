@@ -3,6 +3,7 @@
 import uuid
 from dataclasses import dataclass
 from datetime import date
+from typing import Any
 
 import httpx
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
@@ -33,11 +34,14 @@ class WeatherToolClient:
         retry=retry_if_exception_type((httpx.TimeoutException, httpx.NetworkError)),
         reraise=True,
     )
-    async def _fetch_json(self, client: httpx.AsyncClient, url: str, params: dict) -> dict:
+    async def _fetch_json(
+        self, client: httpx.AsyncClient, url: str, params: dict[str, Any]
+    ) -> dict[str, Any]:
         """Execute an HTTP GET request with bounded exponential backoff."""
         response = await client.get(url, params=params)
         response.raise_for_status()
-        return response.json()
+        data: dict[str, Any] = response.json()
+        return data
 
     async def get_destination_forecast(
         self, destination: str, start_date: date, end_date: date

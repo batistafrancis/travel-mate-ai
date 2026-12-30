@@ -26,8 +26,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.3.3,<9.0.0",
-    "pytest-asyncio>=0.24.0,<1.0.0",
+    "pytest>=9.0.3,<10.0.0",
+    "pyarrow>=23.0.1",
+    "setuptools>=84.1.0",
+    "pytest-asyncio>=1.0.0,<2.0.0",
     "ruff>=0.7.2,<1.0.0",
     "mypy>=2.5.0,<3.0.0",
     "bandit>=1.9.4,<2.0.0",
@@ -42,6 +44,8 @@ warn_redundant_casts = true
 disallow_untyped_defs = true
 plugins = ["pydantic.mypy"]
 ignore_missing_imports = true
+explicit_package_bases = true
+namespace_packages = true
 
 [tool.ruff]
 line-length = 100

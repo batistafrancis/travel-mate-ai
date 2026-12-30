@@ -6,6 +6,7 @@ from datetime import timedelta
 from typing import Any, Protocol
 
 from langgraph.graph import END, StateGraph
+from langgraph.graph.state import CompiledStateGraph
 
 from app.agents.crew import TravelPlanningCrew
 from app.agents.state import AgentWorkflowState
@@ -51,7 +52,7 @@ class TravelOrchestratorGraph:
         self._crew = planning_crew or TravelPlanningCrew()
         self._graph = self._compile_graph()
 
-    async def _gather_context_node(self, state: AgentWorkflowState) -> dict:
+    async def _gather_context_node(self, state: AgentWorkflowState) -> dict[str, Any]:
         """Invoke weather and search tools concurrently with fault tolerance."""
         req = state["request"]
         weather_receipt, search_receipt = await asyncio.gather(
@@ -85,7 +86,7 @@ class TravelOrchestratorGraph:
             "trace_events": state.get("trace_events", []) + ["gather_context:completed"],
         }
 
-    def _compact_context_node(self, state: AgentWorkflowState) -> dict:
+    def _compact_context_node(self, state: AgentWorkflowState) -> dict[str, Any]:
         """Distil tool receipts into bounded, source-attributed state context."""
         receipts = state.get("raw_receipts", [])
         valid_ids = [r["receipt_id"] for r in receipts]
@@ -99,7 +100,7 @@ class TravelOrchestratorGraph:
             "trace_events": state.get("trace_events", []) + ["compact_context:completed"],
         }
 
-    async def _plan_itinerary_node(self, state: AgentWorkflowState) -> dict:
+    async def _plan_itinerary_node(self, state: AgentWorkflowState) -> dict[str, Any]:
         """Delegate synthesis and budget optimisation to the CrewAI specialist team."""
         req = state["request"]
         attempt = state.get("retry_count", 0)
@@ -125,7 +126,7 @@ class TravelOrchestratorGraph:
                 "trace_events": state.get("trace_events", []) + ["plan_itinerary:parse_error"],
             }
 
-    def _verify_guardrails_node(self, state: AgentWorkflowState) -> dict:
+    def _verify_guardrails_node(self, state: AgentWorkflowState) -> dict[str, Any]:
         """Run deterministic post-checks on budget arithmetic, schema, and provenance."""
         req = state["request"]
         draft = state.get("draft_plan") or {}
@@ -245,7 +246,7 @@ class TravelOrchestratorGraph:
             advisories=advisories,
         )
 
-    def _compile_graph(self):
+    def _compile_graph(self) -> CompiledStateGraph:
         """Build and compile the bounded LangGraph workflow."""
         workflow = StateGraph(AgentWorkflowState)
         workflow.add_node("gather_context", self._gather_context_node)

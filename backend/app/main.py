@@ -1,5 +1,6 @@
 """FastAPI application entrypoint with health checks and defensive middlware."""
 
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -11,7 +12,7 @@ from app.core.exceptions import GuardrailViolationError, guardrail_exception_han
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Manage startup and shutdown lifecycle hooks."""
     settings = get_settings()
     app.state.settings = settings

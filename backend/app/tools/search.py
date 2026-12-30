@@ -3,6 +3,7 @@
 import asyncio
 import uuid
 from collections.abc import Sequence
+from typing import Any
 
 from tavily import TavilyClient
 from tenacity import retry, stop_after_attempt, wait_exponential
@@ -24,16 +25,19 @@ class SearchToolClient:
         wait=wait_exponential(multiplier=1, min=1, max=3),
         reraise=True,
     )
-    def _execute_sync_search(self, query: str) -> list[dict]:
+    def _execute_sync_search(self, query: str) -> list[dict[str, Any]]:
         """Run a bounded Tavily search query returning concise snippets."""
-        assert self._client is not None
+        if self._client is None:
+            raise RuntimeError("Tavily search client is not initialised.")
+
         response = self._client.search(
             query=query,
             search_depth="basic",
             max_results=4,
             include_answer=True,
         )
-        return response.get("results", [])
+        results: list[dict[str, Any]] = response.get("results", [])
+        return results
 
     async def search_travel_options(
         self, destination: str, style: str, preferences: Sequence[str]
