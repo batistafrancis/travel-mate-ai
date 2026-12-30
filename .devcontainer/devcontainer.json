@@ -16,13 +16,31 @@
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python",
         "python.testing.pytestEnabled": true,
-        "editor.formatOnSave": true
+        "mypy-type-checker.importStrategy": "fromEnvironment",
+        "mypy-type-checker.args": [
+          "--config-file=/workspace/backend/pyproject.toml"
+        ],
+        "mypy-type-checker.reportingScope": "workspace",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        },
+        "[dart]": {
+          "editor.defaultFormatter": "Dart-Code.dart-code"
+        }
       },
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
         "charliermarsh.ruff",
-        "Dart-Code.flutter"
+        "ms-python.mypy-type-checker",
+        "Dart-Code.dart-code",
+        "Dart-Code.flutter",
+        "redhat.vscode-yaml",
+        "EditorConfig.EditorConfig",
+        "tamasfe.even-better-toml",
+        "ms-azuretools.vscode-docker",
+        "usernamehw.errorlens"
       ]
     }
   },
